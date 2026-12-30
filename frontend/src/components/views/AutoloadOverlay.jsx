@@ -82,7 +82,7 @@ const AutoloadOverlay = ({ status, items = [], itemsLoading = false, onCancel, o
   }
 
   return (
-    <div className="fixed inset-0 bg-[#08080a] z-[9999] px-5 md:px-10 py-2 overflow-y-auto custom-scrollbar">
+    <div className="autoload-overlay fixed inset-0 bg-[#08080a] z-[9999] px-5 md:px-10 py-2 overflow-y-auto custom-scrollbar">
       <div className="mx-auto w-full max-w-[1400px] min-h-full flex flex-col justify-center">
         <div className={cn('grid grid-cols-1 gap-8 items-center lg:grid-cols-2', isPS5 ? 'grid-cols-[minmax(0,2fr)_minmax(0,3fr)]' : 'md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]')}>
           <div className="flex flex-col items-center space-y-6 md:space-y-8 w-full min-w-0 max-w-[560px] justify-self-center">
@@ -125,7 +125,7 @@ const AutoloadOverlay = ({ status, items = [], itemsLoading = false, onCancel, o
             </button>
           </div>
 
-          <div className="min-w-0 w-full glass-panel px-4 md:px-5 py-3 rounded-ps-3xl border border-white/10">
+          <div className="min-w-0 w-full px-4 md:px-5 py-3 rounded-ps-3xl border border-white/10">
             <div className="flex items-center justify-between mb-4 space-x-3">
               <h3 className="text-lg md:text-xl font-bold text-white">{t('autoload_overlay.payload_list', 'Payload List')}</h3>
               <span className="bg-white/10 px-3 py-1 rounded-full text-zinc-300 font-bold text-xs tabular-nums">{done} / {total}</span>

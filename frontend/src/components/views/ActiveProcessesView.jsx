@@ -108,7 +108,7 @@ const ActiveProcessesView = ({ addToast, showConfirm }) => {
         </h2>
         <div className="flex items-center space-x-4">
           <label className="flex items-center space-x-3 cursor-pointer group">
-            <div className="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-ps-blue focus:ring-offset-2 focus:ring-offset-black bg-white/10 group-hover:bg-white/20">
+            <div className="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-white/10 group-hover:bg-white/20">
               <input
                 type="checkbox"
                 className="sr-only"

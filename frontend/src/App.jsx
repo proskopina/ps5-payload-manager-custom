@@ -52,6 +52,53 @@ import { useHistoryNavigation, getRouteFromHash } from './hooks/useHistoryNaviga
 
 let toastSeq = 0
 
+// PS5_CLOCK_BANNER_START
+function DashboardClockBanner() {
+  const [now, setNow] = React.useState(() => new Date());
+
+  React.useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const hour = now.getHours();
+  const greeting =
+    hour >= 5 && hour < 12
+      ? "Good Morning"
+      : hour >= 12 && hour < 18
+      ? "Good Afternoon"
+      : "Good Evening";
+
+  const timeString = now.toLocaleTimeString("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  });
+
+  const dateString = now.toLocaleDateString("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
+  return (
+    <div className="w-full flex flex-col items-center justify-center text-center py-3.5 my-2 rounded-xl bg-white/[0.03] border border-white/10 shadow-sm">
+      <div className="text-lg md:text-xl font-semibold tracking-wide text-slate-100">
+        {greeting}
+      </div>
+      <div className="mt-1 font-mono text-2xl md:text-3xl font-bold tracking-widest text-blue-400">
+        {timeString}
+      </div>
+      <div className="mt-1 text-xs md:text-sm font-medium tracking-wider uppercase text-slate-400">
+        {dateString}
+      </div>
+    </div>
+  );
+}
+// PS5_CLOCK_BANNER_END
+
 function App() {
   const { t } = useTranslation();
   const { getRepoEntry, findRepoEntryById, fetchRemote, clearCache, sources } = useRepository()
@@ -325,7 +372,33 @@ function App() {
     return list
   }, [items, usbPayloads])
 
-  const payloadRetryRef = useRef(null)
+    useEffect(() => {
+    let alive = true
+    const loadTemp = () => fetch('/temperature').then(r => r.ok ? r.json() : null).then(t => {
+      if (!alive || !t) return
+      const set = (barId, valId, deg) => {
+        const bar = document.getElementById(barId), val = document.getElementById(valId)
+        if (val) val.textContent = (deg == null ? '--' : deg) + '°'
+        if (bar) bar.style.width = Math.max(0, Math.min(100, (deg || 0))) + '%'
+      }
+      set('bar-cpu', 'val-cpu', t.cpu)
+      set('bar-brd', 'val-brd', t.board)
+      set('bar-nvme', 'val-nvme', t.nvme)
+    }).catch(() => {})
+    loadTemp()
+    const id = setInterval(loadTemp, 5000)
+    return () => { alive = false; clearInterval(id) }
+  }, [])
+
+  useEffect(() => {
+    const el = document.getElementById('ps5-payload-count');
+    if (!el) return;
+    const favCount = favoritePayloads.filter(k => dashboardItems.some(d => d.key === k)).length;
+    el.textContent = `Payloads: ${dashboardItems.length} · Favorites: ${favCount}`;
+  }, [dashboardItems, favoritePayloads, view]);
+
+
+const payloadRetryRef = useRef(null)
   const appAliveRef = useRef(false)
   const refreshPayloads = useCallback(async function retryPayloads(retryCount = 0) {
     setLoadingPayloads(true)
@@ -684,7 +757,7 @@ function App() {
 
   if (isOffline) {
     return (
-      <div className="min-h-screen ps5-bg text-zinc-100 font-ps5 flex flex-col items-center justify-center p-4 text-center">
+      <div className="min-h-screen bg-white text-black font-ps5 flex flex-col items-center justify-center p-4 text-center">
         <div className="max-w-lg p-12 bg-black/40 rounded-3xl border border-white/5">
           <div className="text-7xl font-light text-zinc-400 mb-12 font-mono">:(</div>
           <h1 className="text-2xl font-bold mb-4 text-zinc-300">{t("app.offline.title", "Payload Manager is not running...")}</h1>
@@ -705,7 +778,7 @@ function App() {
 
   return (
     <div className={cn(
-      "min-h-screen min-h-[100dvh] ps5-bg text-zinc-100 font-ps5 flex",
+      "min-h-screen min-h-[100dvh] bg-white text-black font-ps5 flex",
       isPS5 ? "flex-row overflow-hidden" : "flex-col md:flex-row md:overflow-hidden"
     )}>
       {/* Toast Container */}
@@ -782,7 +855,7 @@ function App() {
       </Modal>
 
       <aside className={cn(
-        "flex-col bg-black/40 border-r border-white/5 transition-all duration-500 z-[100] h-screen",
+        "flex-col bg-white/70 border-r border-black/10 transition-all duration-500 z-[100] h-screen",
         isPS5 ? "flex" : "hidden md:flex",
         sidebarExpanded ? "w-80" : "w-24"
       )}>
@@ -983,7 +1056,26 @@ function App() {
                       <>{t("app.dashboard.title_1", "Launch")} <span className="text-ps-blue">{t("app.dashboard.title_2", "Payload")}</span></>
                     )}
                   </h2>
-                  <div className="flex items-center space-x-3">
+                  <div id="ps5-greeting-inline" className="flex-1 text-center text-[15px] font-bold tracking-wide theme-status-text self-center"></div>
+                  <div className="flex flex-col items-end">
+                    <div id="ps5-temp-bars" className="flex flex-col gap-1.5 mt-2 w-[210px]">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold w-8 theme-status-text">CPU</span>
+                        <div className="flex-1 h-2 rounded-full bg-white/15 overflow-hidden"><div id="bar-cpu" className="h-full rounded-full theme-bar-fill" style={{ width: '0%' }} /></div>
+                        <span id="val-cpu" className="text-[10px] font-bold w-8 text-right theme-status-text">--°</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold w-8 theme-status-text">BRD</span>
+                        <div className="flex-1 h-2 rounded-full bg-white/15 overflow-hidden"><div id="bar-brd" className="h-full rounded-full theme-bar-fill" style={{ width: '0%' }} /></div>
+                        <span id="val-brd" className="text-[10px] font-bold w-8 text-right theme-status-text">--°</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold w-8 theme-status-text">NVMe</span>
+                        <div className="flex-1 h-2 rounded-full bg-white/15 overflow-hidden"><div id="bar-nvme" className="h-full rounded-full theme-bar-fill" style={{ width: '0%' }} /></div>
+                        <span id="val-nvme" className="text-[10px] font-bold w-8 text-right theme-status-text">--°</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-3 mt-3">
                     <button
                       onClick={() => { setIsManageMode(!isManageMode); setIsFavoriteEditMode(false); }}
                       className={cn(
@@ -1006,6 +1098,8 @@ function App() {
                     </button>
                   </div>
                 </div>
+                </div>
+                <DashboardClockBanner />
                 {loadingPayloads ? (
                   <div className={gridCols}>
                     {Array.from({ length: 4 }).map((_, i) => (
@@ -1041,9 +1135,9 @@ function App() {
                           <p className="text-sm font-bold tracking-widest uppercase text-zinc-500 mb-4">{txtOthers}</p>
                           <div className={gridCols}>
                             {unfavorited.map(makeCard)}
-                          </div>
                         </div>
                       </div>
+                    </div>
                     )}
                     {activeFavoriteItems.length === 0 && (
                       <div className={gridCols}>

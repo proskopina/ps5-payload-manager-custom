@@ -14,6 +14,9 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <microhttpd.h>
+#include <ps5/kernel.h>
+extern int sceKernelGetCpuTemperature(int *temperature);
+extern int sceKernelGetSocSensorTemperature(int sensor, int *temperature);
 
 #include "http_server.h"
 #include "pldmgr.h"
@@ -1044,9 +1047,26 @@ enum MHD_Result http_on_request(void *cls, struct MHD_Connection *conn,
                                                MHD_RESPMEM_MUST_FREE);
         add_response_header(resp, "Content-Type", "application/json");
     } else if (strcmp(url, ROUTE_VERSION) == 0) {
-        resp = create_buffer_response(
-            strlen(MENU_VERSION), (void *)MENU_VERSION, MHD_RESPMEM_PERSISTENT);
-        add_response_header(resp, "Content-Type", "text/plain");
+        uint32_t fw = kernel_get_fw_version();
+        int fw_maj = ((fw >> 24) & 0xFF);
+        int fw_min = ((fw >> 16) & 0xFF);
+        fw_maj = (fw_maj >> 4) * 10 + (fw_maj & 0xF);
+        fw_min = (fw_min >> 4) * 10 + (fw_min & 0xF);
+        char fw_str[16];
+        snprintf(fw_str, sizeof(fw_str), "%d.%02d", fw_maj, fw_min);
+        char vbuf[128];
+        int vlen = snprintf(vbuf, sizeof(vbuf), "{\"version\":\"%s\",\"firmware\":\"%s\"}", MENU_VERSION, fw_str);
+        resp = create_buffer_response(vlen, (void *)vbuf, MHD_RESPMEM_MUST_COPY);
+        add_response_header(resp, "Content-Type", "application/json");
+    } else if (strcmp(url, "/temperature") == 0) {
+        int cpu_temp = 0, board_temp = 0, nvme_temp = 0;
+        sceKernelGetCpuTemperature(&cpu_temp);
+        sceKernelGetSocSensorTemperature(1, &board_temp);
+        sceKernelGetSocSensorTemperature(2, &nvme_temp);
+        char tbuf[96];
+        snprintf(tbuf, sizeof(tbuf), "{\"cpu\":%d,\"board\":%d,\"nvme\":%d}", cpu_temp, board_temp, nvme_temp);
+        resp = create_buffer_response(strlen(tbuf), (void *)tbuf, MHD_RESPMEM_MUST_COPY);
+        add_response_header(resp, "Content-Type", "application/json");
     } else if (strcmp(url, ROUTE_GETIP) == 0) {
         char ip[64];
         if (pldmgr_get_local_ip(ip, sizeof(ip)) != 0) {

@@ -73,10 +73,10 @@
 :root {
   --color-ps-blue: #0095ff;
   --color-ps-blue-glow: rgba(0, 149, 255, 0.4);
-  --color-ps-black: #08080a;
-  --color-ps-surface: #101014;
-  --color-ps-card: rgba(24, 24, 28, 0.8);
-  --color-ps-border: rgba(255, 255, 255, 0.08);
+  --color-ps-black: #ffffff;
+  --color-ps-surface: #f5f5f7;
+  --color-ps-card: rgba(255, 255, 255, 0.9);
+  --color-ps-border: rgba(0, 0, 0, 0.12);
   
   --font-inter: "Inter", system-ui, sans-serif;
   
@@ -157,7 +157,7 @@ body {
 }
 
 .glass-card:hover, .glass-card:focus {
-  background: rgba(40, 40, 45, 0.95);
+  background: var(--color-ps-card) !important;
   border-color: var(--color-ps-blue);
   transform: translateY(-2px);
 /* box-shadow: 0 0 30px var(--color-ps-blue-glow); */
@@ -527,4 +527,1596 @@ button:focus .animate-marquee,
 .markdown-body em {
   font-style: italic;
   color: #e4e4e7;
+}
+html[data-theme="dark"] body,
+  html[data-theme="dark"] #root,
+  html[data-theme="dark"] .ps5-bg {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .bg-white,
+  html[data-theme="dark"] .bg-white\/70,
+  html[data-theme="dark"] .bg-white\/90,
+  html[data-theme="dark"] .bg-white\/95,
+  html[data-theme="dark"] .glass-card,
+  html[data-theme="dark"] .glass-panel {
+    background: #111114 !important;
+    background-color: #111114 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+  }
+  html[data-theme="dark"] .text-black,
+  html[data-theme="dark"] .text-zinc-900,
+  html[data-theme="dark"] .text-zinc-800,
+  html[data-theme="dark"] .text-zinc-700,
+  html[data-theme="dark"] .text-zinc-600,
+  html[data-theme="dark"] .pump-text {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] p,
+  html[data-theme="dark"] span {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .text-blue-500,
+  html[data-theme="dark"] .text-blue-800 {
+    color: #38bdf8 !important;
+  }
+  html[data-theme="dark"] input,
+  html[data-theme="dark"] select {
+    background-color: #18181b !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+  }
+  html[data-theme="dark"] .border-black\/10,
+  html[data-theme="dark"] .border-black\/20 {
+    border-color: rgba(255, 255, 255, 0.15) !important;
+  }
+  html[data-theme="dark"] #ps5-status-bar span {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] #ps5-status-bar button {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ffffff !important;
+  }
+
+/* Fix top status bar in dark mode */
+  html[data-theme="dark"] #ps5-status-bar {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] #ps5-status-bar #ps5-ip {
+    color: #ffffff !important;
+    text-shadow: none !important;
+  }
+  html[data-theme="dark"] #ps5-status-bar #ps5-fw {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] #ps5-status-bar #ps5-fw span {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"]  {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] #ps5-proc-badge {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] #ps5-status-bar button#theme-toggle-btn {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Fix search inputs & placeholders in dark mode */
+  html[data-theme="dark"] input[type="text"],
+  html[data-theme="dark"] input[type="search"],
+  html[data-theme="dark"] input:not([type]),
+  html[data-theme="dark"] select,
+  html[data-theme="dark"] textarea {
+    background-color: #18181b !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+  }
+  html[data-theme="dark"] input::placeholder,
+  html[data-theme="dark"] textarea::placeholder {
+    color: rgba(255, 255, 255, 0.65) !important;
+    opacity: 1 !important;
+  }
+
+/* Status bar light mode */
+  #ps5-status-bar, #ps5-status-bar #ps5-ip, #ps5-status-bar #ps5-fw, #ps5-proc-badge {
+    color: #000000 !important;
+  }
+  #ps5-status-bar #ps5-fw .fw-num {
+    color: #000000 !important;
+  }
+  /* Status bar dark mode */
+  html[data-theme="dark"] #ps5-status-bar,
+  html[data-theme="dark"] #ps5-status-bar #ps5-ip,
+  html[data-theme="dark"] #ps5-status-bar #ps5-fw,
+  
+  html[data-theme="dark"] #ps5-proc-badge {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] #ps5-status-bar #ps5-fw .fw-num {
+    color: #ffffff !important;
+  }
+
+html[data-theme="cyber"] body,
+  html[data-theme="cyber"] #root,
+  html[data-theme="cyber"] .ps5-bg {
+    background-color: #000000 !important;
+    color: #e0f7ff !important;
+  }
+  html[data-theme="cyber"] .bg-white,
+  html[data-theme="cyber"] .bg-white\/70,
+  html[data-theme="cyber"] .bg-white\/90,
+  html[data-theme="cyber"] .bg-white\/95,
+  html[data-theme="cyber"] .glass-card,
+  html[data-theme="cyber"] .glass-panel {
+    background: rgba(10, 22, 32, 0.92) !important;
+    background-color: rgba(10, 22, 32, 0.92) !important;
+    border-color: rgba(34, 211, 238, 0.35) !important;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.12) !important;
+  }
+  html[data-theme="cyber"] .text-black,
+  html[data-theme="cyber"] .text-zinc-900,
+  html[data-theme="cyber"] .text-zinc-800,
+  html[data-theme="cyber"] .text-zinc-700,
+  html[data-theme="cyber"] .text-zinc-600,
+  html[data-theme="cyber"] .pump-text,
+  html[data-theme="cyber"] h1,
+  html[data-theme="cyber"] h2,
+  html[data-theme="cyber"] h3,
+  html[data-theme="cyber"] p,
+  html[data-theme="cyber"] span {
+    color: #e0f7ff !important;
+  }
+  html[data-theme="cyber"] .text-blue-500,
+  html[data-theme="cyber"] .text-blue-800 {
+    color: #22d3ee !important;
+  }
+  html[data-theme="cyber"] input,
+  html[data-theme="cyber"] select {
+    background-color: #08141c !important;
+    color: #e0f7ff !important;
+    border-color: rgba(34, 211, 238, 0.35) !important;
+  }
+  html[data-theme="cyber"] input::placeholder {
+    color: rgba(34, 211, 238, 0.55) !important;
+  }
+  html[data-theme="cyber"] .border-black\/10,
+  html[data-theme="cyber"] .border-black\/20 {
+    border-color: rgba(34, 211, 238, 0.25) !important;
+  }
+  html[data-theme="cyber"] #ps5-status-bar,
+  html[data-theme="cyber"] #ps5-status-bar #ps5-ip,
+  html[data-theme="cyber"] #ps5-status-bar #ps5-fw,
+  html[data-theme="cyber"] #ps5-proc-badge {
+    color: #22d3ee !important;
+  }
+  html[data-theme="cyber"] #ps5-status-bar .status-word {
+    color: #22d3ee !important;
+  }
+  html[data-theme="cyber"] #ps5-status-bar button {
+    background: #22d3ee !important;
+    color: #000000 !important;
+    border-color: #22d3ee !important;
+  }
+
+html[data-theme="dark"] #ps5-payload-count {
+    color: #ffffff !important;
+  }
+  html[data-theme="cyber"] #ps5-payload-count {
+    color: #22d3ee !important;
+  }
+  html[data-theme="zen"][data-zen="1"] #ps5-payload-count {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+/* Settings controls contrast in all themes */
+  /* Light (White) theme: make dark inputs/switches black with white text */
+  select, .settings-row select {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.35) !important;
+  }
+  select option {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+  }
+
+  /* Dark theme */
+  html[data-theme="dark"] select,
+  html[data-theme="dark"] .settings-row select {
+    color: #ffffff !important;
+    background-color: #111114 !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  }
+  html[data-theme="dark"] select option {
+    color: #ffffff !important;
+    background-color: #111114 !important;
+  }
+
+  /* Cyber theme */
+  html[data-theme="cyber"] select,
+  html[data-theme="cyber"] .settings-row select {
+    color: #e0f7ff !important;
+    background-color: #08141c !important;
+    border: 1px solid rgba(34, 211, 238, 0.6) !important;
+  }
+  html[data-theme="cyber"] select option {
+    color: #e0f7ff !important;
+    background-color: #08141c !important;
+  }
+
+  /* Toggle switches: ensure the thumb & track are visible */
+  button[role="switch"], .toggle-switch {
+    opacity: 1 !important;
+  }
+  button[role="switch"] span, .toggle-switch span {
+    opacity: 1 !important;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35) !important;
+  }
+  html[data-theme="dark"] button[role="switch"] span,
+  html[data-theme="dark"] .toggle-switch span {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45) !important;
+  }
+  html[data-theme="cyber"] button[role="switch"] span,
+  html[data-theme="cyber"] .toggle-switch span {
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.7) !important;
+  }
+
+/* Make Settings cards + toggles crisp in all themes */
+  [role="switch"] {
+    border: 1.5px solid rgba(0, 0, 0, 0.45) !important;
+    opacity: 1 !important;
+  }
+  [role="switch"] > span {
+    background-color: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+  }
+  html[data-theme="dark"] [role="switch"] {
+    border-color: rgba(255, 255, 255, 0.55) !important;
+  }
+  html[data-theme="dark"] [role="switch"] > span {
+    background-color: #f4f4f5 !important;
+  }
+  html[data-theme="cyber"] [role="switch"] {
+    border-color: rgba(34, 211, 238, 0.8) !important;
+  }
+  html[data-theme="cyber"] [role="switch"] > span {
+    background-color: #e0f7ff !important;
+  }
+
+  /* Language dropdown + Settings card borders */
+  html[data-theme="dark"] .bg-white\/\[0\.03\],
+  html[data-theme="dark"] .bg-white\/5,
+  html[data-theme="dark"] .bg-black\/50 {
+    background-color: #141418 !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+  }
+  html[data-theme="cyber"] .bg-white\/\[0\.03\],
+  html[data-theme="cyber"] .bg-white\/5,
+  html[data-theme="cyber"] .bg-black\/50 {
+    background-color: #08141c !important;
+    border-color: rgba(34, 211, 238, 0.4) !important;
+  }
+
+/* All switches stay normal PS blue in every theme */
+  button[role="switch"].bg-ps-blue,
+  html[data-theme="dark"] button[role="switch"].bg-ps-blue,
+  html[data-theme="cyber"] button[role="switch"].bg-ps-blue {
+    background-color: #0095ff !important;
+    border: 1.5px solid #0095ff !important;
+  }
+  html[data-theme="dark"] button[role="switch"].bg-ps-blue {
+    border-color: #22d3ee !important;
+  }
+
+  /* Zen mode: full screen background matches active theme */
+
+html[data-theme="cyber"] #ps5-status-bar #ps5-fw .fw-num {
+    color: #e0f7ff !important;
+  }
+
+html[data-theme="cyber"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="cyber"] #ps5-fw .fw-num {
+    color: #22d3ee !important;
+  }
+
+html[data-theme="dark"] #ps5-temp {
+    color: #ffffff !important;
+  }
+  html[data-theme="cyber"] #ps5-temp {
+    color: #22d3ee !important;
+  }
+
+/* === GREEN CYBER === */
+  html[data-theme="green"] body,
+  html[data-theme="green"] #root,
+  html[data-theme="green"] .ps5-bg {
+    background-color: #000000 !important;
+    color: #e6ffe6 !important;
+  }
+  html[data-theme="green"] .bg-white,
+  html[data-theme="green"] .bg-white\/70,
+  html[data-theme="green"] .bg-white\/90,
+  html[data-theme="green"] .bg-white\/95,
+  html[data-theme="green"] .glass-card,
+  html[data-theme="green"] .glass-panel {
+    background: rgba(8, 24, 14, 0.92) !important;
+    background-color: rgba(8, 24, 14, 0.92) !important;
+    border-color: rgba(34, 197, 94, 0.35) !important;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.12) !important;
+  }
+  html[data-theme="green"] .text-black,
+  html[data-theme="green"] .text-zinc-900,
+  html[data-theme="green"] .text-zinc-800,
+  html[data-theme="green"] .text-zinc-700,
+  html[data-theme="green"] .text-zinc-600,
+  html[data-theme="green"] .pump-text,
+  html[data-theme="green"] h1,
+  html[data-theme="green"] h2,
+  html[data-theme="green"] h3,
+  html[data-theme="green"] p,
+  html[data-theme="green"] span {
+    color: #e6ffe6 !important;
+  }
+  html[data-theme="green"] .text-blue-500,
+  html[data-theme="green"] .text-blue-800 {
+    color: #22c55e !important;
+  }
+  html[data-theme="green"] input,
+  html[data-theme="green"] select {
+    background-color: #06140b !important;
+    color: #e6ffe6 !important;
+    border-color: rgba(34, 197, 94, 0.35) !important;
+  }
+  html[data-theme="green"] input::placeholder {
+    color: rgba(34, 197, 94, 0.55) !important;
+  }
+  html[data-theme="green"] .border-black\/10,
+  html[data-theme="green"] .border-black\/20 {
+    border-color: rgba(34, 197, 94, 0.25) !important;
+  }
+  html[data-theme="green"] #ps5-status-bar,
+  html[data-theme="green"] #ps5-status-bar #ps5-ip,
+  html[data-theme="green"] #ps5-status-bar #ps5-fw,
+  html[data-theme="green"] #ps5-proc-badge,
+  html[data-theme="green"] #ps5-payload-count,
+  html[data-theme="green"] #ps5-temp {
+    color: #22c55e !important;
+  }
+  html[data-theme="green"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="green"] #ps5-status-bar #ps5-fw span.fw-num {
+    color: #22c55e !important;
+  }
+  html[data-theme="green"] #ps5-status-bar .status-word {
+    color: #22c55e !important;
+  }
+  html[data-theme="green"] #ps5-status-bar button {
+    background: #22c55e !important;
+    color: #000000 !important;
+    border-color: #22c55e !important;
+  }
+  html[data-theme="green"] .glass-card::after {
+    background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.95), transparent);
+  }
+  html[data-theme="green"] .glass-card:hover,
+  html[data-theme="green"] .glass-card:focus-within {
+    border-color: #22c55e !important;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.5) !important;
+  }
+
+  /* === RED CYBER === */
+  html[data-theme="red"] body,
+  html[data-theme="red"] #root,
+  html[data-theme="red"] .ps5-bg {
+    background-color: #000000 !important;
+    color: #ffe6e6 !important;
+  }
+  html[data-theme="red"] .bg-white,
+  html[data-theme="red"] .bg-white\/70,
+  html[data-theme="red"] .bg-white\/90,
+  html[data-theme="red"] .bg-white\/95,
+  html[data-theme="red"] .glass-card,
+  html[data-theme="red"] .glass-panel {
+    background: rgba(24, 8, 8, 0.92) !important;
+    background-color: rgba(24, 8, 8, 0.92) !important;
+    border-color: rgba(239, 68, 68, 0.35) !important;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.12) !important;
+  }
+  html[data-theme="red"] .text-black,
+  html[data-theme="red"] .text-zinc-900,
+  html[data-theme="red"] .text-zinc-800,
+  html[data-theme="red"] .text-zinc-700,
+  html[data-theme="red"] .text-zinc-600,
+  html[data-theme="red"] .pump-text,
+  html[data-theme="red"] h1,
+  html[data-theme="red"] h2,
+  html[data-theme="red"] h3,
+  html[data-theme="red"] p,
+  html[data-theme="red"] span {
+    color: #ffe6e6 !important;
+  }
+  html[data-theme="red"] .text-blue-500,
+  html[data-theme="red"] .text-blue-800 {
+    color: #ef4444 !important;
+  }
+  html[data-theme="red"] input,
+  html[data-theme="red"] select {
+    background-color: #140606 !important;
+    color: #ffe6e6 !important;
+    border-color: rgba(239, 68, 68, 0.35) !important;
+  }
+  html[data-theme="red"] input::placeholder {
+    color: rgba(239, 68, 68, 0.55) !important;
+  }
+  html[data-theme="red"] .border-black\/10,
+  html[data-theme="red"] .border-black\/20 {
+    border-color: rgba(239, 68, 68, 0.25) !important;
+  }
+  html[data-theme="red"] #ps5-status-bar,
+  html[data-theme="red"] #ps5-status-bar #ps5-ip,
+  html[data-theme="red"] #ps5-status-bar #ps5-fw,
+  html[data-theme="red"] #ps5-proc-badge,
+  html[data-theme="red"] #ps5-payload-count,
+  html[data-theme="red"] #ps5-temp {
+    color: #ef4444 !important;
+  }
+  html[data-theme="red"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="red"] #ps5-status-bar #ps5-fw span.fw-num {
+    color: #ef4444 !important;
+  }
+  html[data-theme="red"] #ps5-status-bar .status-word {
+    color: #ef4444 !important;
+  }
+  html[data-theme="red"] #ps5-status-bar button {
+    background: #ef4444 !important;
+    color: #000000 !important;
+    border-color: #ef4444 !important;
+  }
+  html[data-theme="red"] .glass-card::after {
+    background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.95), transparent);
+  }
+  html[data-theme="red"] .glass-card:hover,
+  html[data-theme="red"] .glass-card:focus-within {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5) !important;
+  }
+
+/* Status text under Star in Dashboard header */
+  .theme-status-text { color: #000000 !important; }
+  html[data-theme="dark"] .theme-status-text { color: #ffffff !important; }
+  html[data-theme="cyber"] .theme-status-text { color: #22d3ee !important; }
+  html[data-theme="green"] .theme-status-text { color: #22c55e !important; }
+  html[data-theme="red"] .theme-status-text { color: #ef4444 !important; }
+
+/* Bigger + always-white dashboard status stack */
+  .theme-status-text,
+  html[data-theme="dark"] .theme-status-text,
+  html[data-theme="cyber"] .theme-status-text,
+  html[data-theme="green"] .theme-status-text,
+  html[data-theme="red"] .theme-status-text {
+    color: #ffffff !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    font-weight: 800 !important;
+  }
+
+/* Force the 3 stacked dashboard status pills to be white + slightly larger in every theme */
+  #ps5-proc-badge,
+  #ps5-payload-count,
+  #ps5-temp,
+  html[data-theme="dark"] #ps5-proc-badge,
+  html[data-theme="dark"] #ps5-payload-count,
+  html[data-theme="dark"] #ps5-temp,
+  html[data-theme="cyber"] #ps5-proc-badge,
+  html[data-theme="cyber"] #ps5-payload-count,
+  html[data-theme="cyber"] #ps5-temp,
+  html[data-theme="green"] #ps5-proc-badge,
+  html[data-theme="green"] #ps5-payload-count,
+  html[data-theme="green"] #ps5-temp,
+  html[data-theme="red"] #ps5-proc-badge,
+  html[data-theme="red"] #ps5-payload-count,
+  html[data-theme="red"] #ps5-temp {
+    color: #ffffff !important;
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+    font-weight: 800 !important;
+  }
+
+#ps5-greeting { color: #000000 !important; }
+  html[data-theme="dark"] #ps5-greeting { color: #ffffff !important; }
+  html[data-theme="cyber"] #ps5-greeting { color: #22d3ee !important; }
+  html[data-theme="green"] #ps5-greeting { color: #22c55e !important; }
+  html[data-theme="red"] #ps5-greeting { color: #ef4444 !important; }
+  #ps5-greeting .status-word { color: #ffffff !important; }
+  html[data-theme="dark"] #ps5-greeting .status-word,
+  html[data-theme="cyber"] #ps5-greeting .status-word,
+  html[data-theme="green"] #ps5-greeting .status-word,
+  html[data-theme="red"] #ps5-greeting .status-word { color: inherit !important; }
+
+/* === PURPLE CYBER === */
+  html[data-theme="purple"] body, html[data-theme="purple"] #root, html[data-theme="purple"] .ps5-bg {
+    background-color: #000000 !important; color: #f3e8ff !important;
+  }
+  html[data-theme="purple"] .bg-white, html[data-theme="purple"] .bg-white\/70, html[data-theme="purple"] .bg-white\/90, html[data-theme="purple"] .bg-white\/95,
+  html[data-theme="purple"] .glass-card, html[data-theme="purple"] .glass-panel {
+    background: rgba(18, 8, 28, 0.92) !important; background-color: rgba(18, 8, 28, 0.92) !important;
+    border-color: rgba(168, 85, 247, 0.4) !important; box-shadow: 0 0 12px rgba(168, 85, 247, 0.15) !important;
+  }
+  html[data-theme="purple"] .text-black, html[data-theme="purple"] .text-zinc-900, html[data-theme="purple"] .text-zinc-800,
+  html[data-theme="purple"] .text-zinc-700, html[data-theme="purple"] .text-zinc-600, html[data-theme="purple"] .pump-text,
+  html[data-theme="purple"] h1, html[data-theme="purple"] h2, html[data-theme="purple"] h3,
+  html[data-theme="purple"] p, html[data-theme="purple"] span { color: #f3e8ff !important; }
+  html[data-theme="purple"] .text-blue-500, html[data-theme="purple"] .text-blue-800 { color: #a855f7 !important; }
+  html[data-theme="purple"] input, html[data-theme="purple"] select {
+    background-color: #12061e !important; color: #f3e8ff !important; border-color: rgba(168, 85, 247, 0.4) !important;
+  }
+  html[data-theme="purple"] input::placeholder { color: rgba(168, 85, 247, 0.55) !important; }
+  html[data-theme="purple"] .border-black\/10, html[data-theme="purple"] .border-black\/20 { border-color: rgba(168, 85, 247, 0.25) !important; }
+  html[data-theme="purple"] #ps5-status-bar, html[data-theme="purple"] #ps5-status-bar #ps5-ip,
+  html[data-theme="purple"] #ps5-status-bar #ps5-fw, html[data-theme="purple"] #ps5-proc-badge,
+  html[data-theme="purple"] #ps5-payload-count, html[data-theme="purple"] #ps5-temp { color: #a855f7 !important; }
+  html[data-theme="purple"] #ps5-status-bar #ps5-fw .fw-num, html[data-theme="purple"] #ps5-status-bar #ps5-fw span.fw-num { color: #a855f7 !important; }
+  html[data-theme="purple"] #ps5-status-bar .status-word { color: #a855f7 !important; }
+  html[data-theme="purple"] #ps5-status-bar button { background: #a855f7 !important; color: #000000 !important; border-color: #a855f7 !important; }
+  html[data-theme="purple"] .glass-card::after { background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.95), transparent); }
+  html[data-theme="purple"] .glass-card:hover, html[data-theme="purple"] .glass-card:focus-within { border-color: #a855f7 !important; box-shadow: 0 0 20px rgba(168, 85, 247, 0.5) !important; }
+
+  /* === ORANGE CYBER === */
+  html[data-theme="orange"] body, html[data-theme="orange"] #root, html[data-theme="orange"] .ps5-bg {
+    background-color: #000000 !important; color: #ffedd5 !important;
+  }
+  html[data-theme="orange"] .bg-white, html[data-theme="orange"] .bg-white\/70, html[data-theme="orange"] .bg-white\/90, html[data-theme="orange"] .bg-white\/95,
+  html[data-theme="orange"] .glass-card, html[data-theme="orange"] .glass-panel {
+    background: rgba(26, 14, 6, 0.92) !important; background-color: rgba(26, 14, 6, 0.92) !important;
+    border-color: rgba(249, 115, 22, 0.4) !important; box-shadow: 0 0 12px rgba(249, 115, 22, 0.15) !important;
+  }
+  html[data-theme="orange"] .text-black, html[data-theme="orange"] .text-zinc-900, html[data-theme="orange"] .text-zinc-800,
+  html[data-theme="orange"] .text-zinc-700, html[data-theme="orange"] .text-zinc-600, html[data-theme="orange"] .pump-text,
+  html[data-theme="orange"] h1, html[data-theme="orange"] h2, html[data-theme="orange"] h3,
+  html[data-theme="orange"] p, html[data-theme="orange"] span { color: #ffedd5 !important; }
+  html[data-theme="orange"] .text-blue-500, html[data-theme="orange"] .text-blue-800 { color: #f97316 !important; }
+  html[data-theme="orange"] input, html[data-theme="orange"] select {
+    background-color: #1a0d05 !important; color: #ffedd5 !important; border-color: rgba(249, 115, 22, 0.4) !important;
+  }
+  html[data-theme="orange"] input::placeholder { color: rgba(249, 115, 22, 0.55) !important; }
+  html[data-theme="orange"] .border-black\/10, html[data-theme="orange"] .border-black\/20 { border-color: rgba(249, 115, 22, 0.25) !important; }
+  html[data-theme="orange"] #ps5-status-bar, html[data-theme="orange"] #ps5-status-bar #ps5-ip,
+  html[data-theme="orange"] #ps5-status-bar #ps5-fw, html[data-theme="orange"] #ps5-proc-badge,
+  html[data-theme="orange"] #ps5-payload-count, html[data-theme="orange"] #ps5-temp { color: #f97316 !important; }
+  html[data-theme="orange"] #ps5-status-bar #ps5-fw .fw-num, html[data-theme="orange"] #ps5-status-bar #ps5-fw span.fw-num { color: #f97316 !important; }
+  html[data-theme="orange"] #ps5-status-bar .status-word { color: #f97316 !important; }
+  html[data-theme="orange"] #ps5-status-bar button { background: #f97316 !important; color: #000000 !important; border-color: #f97316 !important; }
+  html[data-theme="orange"] .glass-card::after { background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.95), transparent); }
+  html[data-theme="orange"] .glass-card:hover, html[data-theme="orange"] .glass-card:focus-within { border-color: #f97316 !important; box-shadow: 0 0 20px rgba(249, 115, 22, 0.5) !important; }
+
+  /* === PINK CYBER === */
+  html[data-theme="pink"] body, html[data-theme="pink"] #root, html[data-theme="pink"] .ps5-bg {
+    background-color: #000000 !important; color: #fce7f3 !important;
+  }
+  html[data-theme="pink"] .bg-white, html[data-theme="pink"] .bg-white\/70, html[data-theme="pink"] .bg-white\/90, html[data-theme="pink"] .bg-white\/95,
+  html[data-theme="pink"] .glass-card, html[data-theme="pink"] .glass-panel {
+    background: rgba(26, 8, 18, 0.92) !important; background-color: rgba(26, 8, 18, 0.92) !important;
+    border-color: rgba(236, 72, 153, 0.4) !important; box-shadow: 0 0 12px rgba(236, 72, 153, 0.15) !important;
+  }
+  html[data-theme="pink"] .text-black, html[data-theme="pink"] .text-zinc-900, html[data-theme="pink"] .text-zinc-800,
+  html[data-theme="pink"] .text-zinc-700, html[data-theme="pink"] .text-zinc-600, html[data-theme="pink"] .pump-text,
+  html[data-theme="pink"] h1, html[data-theme="pink"] h2, html[data-theme="pink"] h3,
+  html[data-theme="pink"] p, html[data-theme="pink"] span { color: #fce7f3 !important; }
+  html[data-theme="pink"] .text-blue-500, html[data-theme="pink"] .text-blue-800 { color: #ec4899 !important; }
+  html[data-theme="pink"] input, html[data-theme="pink"] select {
+    background-color: #1a0812 !important; color: #fce7f3 !important; border-color: rgba(236, 72, 153, 0.4) !important;
+  }
+  html[data-theme="pink"] input::placeholder { color: rgba(236, 72, 153, 0.55) !important; }
+  html[data-theme="pink"] .border-black\/10, html[data-theme="pink"] .border-black\/20 { border-color: rgba(236, 72, 153, 0.25) !important; }
+  html[data-theme="pink"] #ps5-status-bar, html[data-theme="pink"] #ps5-status-bar #ps5-ip,
+  html[data-theme="pink"] #ps5-status-bar #ps5-fw, html[data-theme="pink"] #ps5-proc-badge,
+  html[data-theme="pink"] #ps5-payload-count, html[data-theme="pink"] #ps5-temp { color: #ec4899 !important; }
+  html[data-theme="pink"] #ps5-status-bar #ps5-fw .fw-num, html[data-theme="pink"] #ps5-status-bar #ps5-fw span.fw-num { color: #ec4899 !important; }
+  html[data-theme="pink"] #ps5-status-bar .status-word { color: #ec4899 !important; }
+  html[data-theme="pink"] #ps5-status-bar button { background: #ec4899 !important; color: #000000 !important; border-color: #ec4899 !important; }
+  html[data-theme="pink"] .glass-card::after { background: linear-gradient(90deg, transparent, rgba(236, 72, 153, 0.95), transparent); }
+  html[data-theme="pink"] .glass-card:hover, html[data-theme="pink"] .glass-card:focus-within { border-color: #ec4899 !important; box-shadow: 0 0 20px rgba(236, 72, 153, 0.5) !important; }
+
+/* Sticky dashboard header background per theme */
+  html[data-theme="dark"] .sticky.top-0,
+  html[data-theme="cyber"] .sticky.top-0,
+  html[data-theme="green"] .sticky.top-0,
+  html[data-theme="red"] .sticky.top-0,
+  html[data-theme="purple"] .sticky.top-0,
+  html[data-theme="orange"] .sticky.top-0,
+  html[data-theme="pink"] .sticky.top-0 {
+    background: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+
+/* Launch Heat Glow */
+  .glass-card.launch-heat {
+    animation: launchHeat 3s ease-out forwards !important;
+  }
+  @keyframes launchHeat {
+    0%   { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7); transform: scale(1); }
+    25%  { box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.35), 0 0 24px rgba(34, 211, 238, 0.7); transform: scale(1.03); }
+    70%  { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0), 0 0 30px rgba(34, 211, 238, 0.4); transform: scale(1.01); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); transform: scale(1); }
+  }
+  html[data-theme="green"] .glass-card.launch-heat { animation-name: launchHeatGreen !important; }
+  @keyframes launchHeatGreen {
+    0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); transform: scale(1); }
+    25%  { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.35), 0 0 24px rgba(34, 197, 94, 0.7); transform: scale(1.03); }
+    70%  { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0), 0 0 30px rgba(34, 197, 94, 0.4); transform: scale(1.01); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); transform: scale(1); }
+  }
+  html[data-theme="red"] .glass-card.launch-heat { animation-name: launchHeatRed !important; }
+  @keyframes launchHeatRed {
+    0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); transform: scale(1); }
+    25%  { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.35), 0 0 24px rgba(239, 68, 68, 0.7); transform: scale(1.03); }
+    70%  { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0), 0 0 30px rgba(239, 68, 68, 0.4); transform: scale(1.01); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); transform: scale(1); }
+  }
+  html[data-theme="purple"] .glass-card.launch-heat { animation-name: launchHeatPurple !important; }
+  @keyframes launchHeatPurple {
+    0%   { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7); transform: scale(1); }
+    25%  { box-shadow: 0 0 0 6px rgba(168, 85, 247, 0.35), 0 0 24px rgba(168, 85, 247, 0.7); transform: scale(1.03); }
+    70%  { box-shadow: 0 0 0 10px rgba(168, 85, 247, 0), 0 0 30px rgba(168, 85, 247, 0.4); transform: scale(1.01); }
+    100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); transform: scale(1); }
+  }
+  html[data-theme="orange"] .glass-card.launch-heat { animation-name: launchHeatOrange !important; }
+  @keyframes launchHeatOrange {
+    0%   { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7); transform: scale(1); }
+    25%  { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.35), 0 0 24px rgba(249, 115, 22, 0.7); transform: scale(1.03); }
+    70%  { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0), 0 0 30px rgba(249, 115, 22, 0.4); transform: scale(1.01); }
+    100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); transform: scale(1); }
+  }
+  html[data-theme="pink"] .glass-card.launch-heat { animation-name: launchHeatPink !important; }
+  @keyframes launchHeatPink {
+    0%   { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); transform: scale(1); }
+    25%  { box-shadow: 0 0 0 6px rgba(236, 72, 153, 0.35), 0 0 24px rgba(236, 72, 153, 0.7); transform: scale(1.03); }
+    70%  { box-shadow: 0 0 0 10px rgba(236, 72, 153, 0), 0 0 30px rgba(236, 72, 153, 0.4); transform: scale(1.01); }
+    100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); transform: scale(1); }
+  }
+  html[data-theme="dark"] .glass-card.launch-heat { animation-name: launchHeatWhite !important; }
+  @keyframes launchHeatWhite {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8); transform: scale(1); }
+    25%  { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.4), 0 0 24px rgba(255, 255, 255, 0.7); transform: scale(1.03); }
+    70%  { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0), 0 0 30px rgba(255, 255, 255, 0.4); transform: scale(1.01); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); transform: scale(1); }
+  }
+
+/* README (.markdown-body) readability for all payloads + themes */
+  .markdown-body,
+  .markdown-body * {
+    color: #000000 !important;
+  }
+  .markdown-body a {
+    color: #0066cc !important;
+    text-decoration: underline !important;
+  }
+  .markdown-body code,
+  .markdown-body pre {
+    background: rgba(0, 0, 0, 0.06) !important;
+    color: #000000 !important;
+  }
+  .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+    color: #000000 !important;
+  }
+
+  html[data-theme="dark"] .markdown-body, html[data-theme="dark"] .markdown-body *,
+  html[data-theme="cyber"] .markdown-body, html[data-theme="cyber"] .markdown-body *,
+  html[data-theme="green"] .markdown-body, html[data-theme="green"] .markdown-body *,
+  html[data-theme="red"] .markdown-body, html[data-theme="red"] .markdown-body *,
+  html[data-theme="purple"] .markdown-body, html[data-theme="purple"] .markdown-body *,
+  html[data-theme="orange"] .markdown-body, html[data-theme="orange"] .markdown-body *,
+  html[data-theme="pink"] .markdown-body, html[data-theme="pink"] .markdown-body * {
+    color: #f4f4f5 !important;
+  }
+  html[data-theme="cyber"] .markdown-body a { color: #22d3ee !important; }
+  html[data-theme="green"] .markdown-body a { color: #22c55e !important; }
+  html[data-theme="red"] .markdown-body a { color: #ef4444 !important; }
+  html[data-theme="purple"] .markdown-body a { color: #a855f7 !important; }
+  html[data-theme="orange"] .markdown-body a { color: #f97316 !important; }
+  html[data-theme="pink"] .markdown-body a { color: #ec4899 !important; }
+  html[data-theme="dark"] .markdown-body code, html[data-theme="dark"] .markdown-body pre,
+  html[data-theme="cyber"] .markdown-body code, html[data-theme="cyber"] .markdown-body pre,
+  html[data-theme="green"] .markdown-body code, html[data-theme="green"] .markdown-body pre,
+  html[data-theme="red"] .markdown-body code, html[data-theme="red"] .markdown-body pre,
+  html[data-theme="purple"] .markdown-body code, html[data-theme="purple"] .markdown-body pre,
+  html[data-theme="orange"] .markdown-body code, html[data-theme="orange"] .markdown-body pre,
+  html[data-theme="pink"] .markdown-body code, html[data-theme="pink"] .markdown-body pre {
+    background: rgba(255,255,255,0.1) !important;
+    color: #f4f4f5 !important;
+  }
+
+/* Entire dashboard status stack follows the active theme color */
+  #ps5-proc-badge,
+  #ps5-payload-count,
+  #ps5-temp:not(.temp-warn):not(.temp-hot) {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] #ps5-proc-badge,
+  html[data-theme="dark"] #ps5-payload-count,
+  html[data-theme="dark"] #ps5-temp:not(.temp-warn):not(.temp-hot) {
+    color: #ffffff !important;
+  }
+  html[data-theme="cyber"] #ps5-proc-badge,
+  html[data-theme="cyber"] #ps5-payload-count,
+  html[data-theme="cyber"] #ps5-temp:not(.temp-warn):not(.temp-hot) {
+    color: #22d3ee !important;
+  }
+  html[data-theme="green"] #ps5-proc-badge,
+  html[data-theme="green"] #ps5-payload-count,
+  html[data-theme="green"] #ps5-temp:not(.temp-warn):not(.temp-hot) {
+    color: #22c55e !important;
+  }
+  html[data-theme="red"] #ps5-proc-badge,
+  html[data-theme="red"] #ps5-payload-count,
+  html[data-theme="red"] #ps5-temp:not(.temp-warn):not(.temp-hot) {
+    color: #ef4444 !important;
+  }
+  html[data-theme="purple"] #ps5-proc-badge,
+  html[data-theme="purple"] #ps5-payload-count,
+  html[data-theme="purple"] #ps5-temp:not(.temp-warn):not(.temp-hot) {
+    color: #a855f7 !important;
+  }
+  html[data-theme="orange"] #ps5-proc-badge,
+  html[data-theme="orange"] #ps5-payload-count,
+  html[data-theme="orange"] #ps5-temp:not(.temp-warn):not(.temp-hot) {
+    color: #f97316 !important;
+  }
+  html[data-theme="pink"] #ps5-proc-badge,
+  html[data-theme="pink"] #ps5-payload-count,
+  html[data-theme="pink"] #ps5-temp:not(.temp-warn):not(.temp-hot) {
+    color: #ec4899 !important;
+  }
+
+/* Unified theme accent for status bar + README */
+
+  html[data-theme="dark"] #ps5-status-bar,
+  html[data-theme="dark"] #ps5-status-bar #ps5-ip,
+  html[data-theme="dark"] #ps5-status-bar #ps5-fw,
+  html[data-theme="dark"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="dark"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="dark"] #ps5-status-bar .status-word,
+  html[data-theme="dark"] #ps5-proc-badge,
+  html[data-theme="dark"] #ps5-payload-count,
+  html[data-theme="dark"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="dark"] #ps5-greeting,
+  html[data-theme="dark"] #ps5-greeting .status-word,
+  html[data-theme="dark"] .markdown-body a {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .markdown-body h1,
+  html[data-theme="dark"] .markdown-body h2,
+  html[data-theme="dark"] .markdown-body h3 {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .markdown-body code,
+  html[data-theme="dark"] .markdown-body pre {
+    border-color: #ffffff !important;
+  }
+
+
+  html[data-theme="cyber"] #ps5-status-bar,
+  html[data-theme="cyber"] #ps5-status-bar #ps5-ip,
+  html[data-theme="cyber"] #ps5-status-bar #ps5-fw,
+  html[data-theme="cyber"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="cyber"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="cyber"] #ps5-status-bar .status-word,
+  html[data-theme="cyber"] #ps5-proc-badge,
+  html[data-theme="cyber"] #ps5-payload-count,
+  html[data-theme="cyber"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="cyber"] #ps5-greeting,
+  html[data-theme="cyber"] #ps5-greeting .status-word,
+  html[data-theme="cyber"] .markdown-body a {
+    color: #22d3ee !important;
+  }
+  html[data-theme="cyber"] .markdown-body h1,
+  html[data-theme="cyber"] .markdown-body h2,
+  html[data-theme="cyber"] .markdown-body h3 {
+    color: #22d3ee !important;
+  }
+  html[data-theme="cyber"] .markdown-body code,
+  html[data-theme="cyber"] .markdown-body pre {
+    border-color: #22d3ee !important;
+  }
+
+
+  html[data-theme="green"] #ps5-status-bar,
+  html[data-theme="green"] #ps5-status-bar #ps5-ip,
+  html[data-theme="green"] #ps5-status-bar #ps5-fw,
+  html[data-theme="green"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="green"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="green"] #ps5-status-bar .status-word,
+  html[data-theme="green"] #ps5-proc-badge,
+  html[data-theme="green"] #ps5-payload-count,
+  html[data-theme="green"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="green"] #ps5-greeting,
+  html[data-theme="green"] #ps5-greeting .status-word,
+  html[data-theme="green"] .markdown-body a {
+    color: #22c55e !important;
+  }
+  html[data-theme="green"] .markdown-body h1,
+  html[data-theme="green"] .markdown-body h2,
+  html[data-theme="green"] .markdown-body h3 {
+    color: #22c55e !important;
+  }
+  html[data-theme="green"] .markdown-body code,
+  html[data-theme="green"] .markdown-body pre {
+    border-color: #22c55e !important;
+  }
+
+
+  html[data-theme="red"] #ps5-status-bar,
+  html[data-theme="red"] #ps5-status-bar #ps5-ip,
+  html[data-theme="red"] #ps5-status-bar #ps5-fw,
+  html[data-theme="red"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="red"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="red"] #ps5-status-bar .status-word,
+  html[data-theme="red"] #ps5-proc-badge,
+  html[data-theme="red"] #ps5-payload-count,
+  html[data-theme="red"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="red"] #ps5-greeting,
+  html[data-theme="red"] #ps5-greeting .status-word,
+  html[data-theme="red"] .markdown-body a {
+    color: #ef4444 !important;
+  }
+  html[data-theme="red"] .markdown-body h1,
+  html[data-theme="red"] .markdown-body h2,
+  html[data-theme="red"] .markdown-body h3 {
+    color: #ef4444 !important;
+  }
+  html[data-theme="red"] .markdown-body code,
+  html[data-theme="red"] .markdown-body pre {
+    border-color: #ef4444 !important;
+  }
+
+
+  html[data-theme="purple"] #ps5-status-bar,
+  html[data-theme="purple"] #ps5-status-bar #ps5-ip,
+  html[data-theme="purple"] #ps5-status-bar #ps5-fw,
+  html[data-theme="purple"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="purple"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="purple"] #ps5-status-bar .status-word,
+  html[data-theme="purple"] #ps5-proc-badge,
+  html[data-theme="purple"] #ps5-payload-count,
+  html[data-theme="purple"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="purple"] #ps5-greeting,
+  html[data-theme="purple"] #ps5-greeting .status-word,
+  html[data-theme="purple"] .markdown-body a {
+    color: #a855f7 !important;
+  }
+  html[data-theme="purple"] .markdown-body h1,
+  html[data-theme="purple"] .markdown-body h2,
+  html[data-theme="purple"] .markdown-body h3 {
+    color: #a855f7 !important;
+  }
+  html[data-theme="purple"] .markdown-body code,
+  html[data-theme="purple"] .markdown-body pre {
+    border-color: #a855f7 !important;
+  }
+
+
+  html[data-theme="orange"] #ps5-status-bar,
+  html[data-theme="orange"] #ps5-status-bar #ps5-ip,
+  html[data-theme="orange"] #ps5-status-bar #ps5-fw,
+  html[data-theme="orange"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="orange"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="orange"] #ps5-status-bar .status-word,
+  html[data-theme="orange"] #ps5-proc-badge,
+  html[data-theme="orange"] #ps5-payload-count,
+  html[data-theme="orange"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="orange"] #ps5-greeting,
+  html[data-theme="orange"] #ps5-greeting .status-word,
+  html[data-theme="orange"] .markdown-body a {
+    color: #f97316 !important;
+  }
+  html[data-theme="orange"] .markdown-body h1,
+  html[data-theme="orange"] .markdown-body h2,
+  html[data-theme="orange"] .markdown-body h3 {
+    color: #f97316 !important;
+  }
+  html[data-theme="orange"] .markdown-body code,
+  html[data-theme="orange"] .markdown-body pre {
+    border-color: #f97316 !important;
+  }
+
+
+  html[data-theme="pink"] #ps5-status-bar,
+  html[data-theme="pink"] #ps5-status-bar #ps5-ip,
+  html[data-theme="pink"] #ps5-status-bar #ps5-fw,
+  html[data-theme="pink"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="pink"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="pink"] #ps5-status-bar .status-word,
+  html[data-theme="pink"] #ps5-proc-badge,
+  html[data-theme="pink"] #ps5-payload-count,
+  html[data-theme="pink"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="pink"] #ps5-greeting,
+  html[data-theme="pink"] #ps5-greeting .status-word,
+  html[data-theme="pink"] .markdown-body a {
+    color: #ec4899 !important;
+  }
+  html[data-theme="pink"] .markdown-body h1,
+  html[data-theme="pink"] .markdown-body h2,
+  html[data-theme="pink"] .markdown-body h3 {
+    color: #ec4899 !important;
+  }
+  html[data-theme="pink"] .markdown-body code,
+  html[data-theme="pink"] .markdown-body pre {
+    border-color: #ec4899 !important;
+  }
+
+
+  html[data-theme="yellow"] #ps5-status-bar,
+  html[data-theme="yellow"] #ps5-status-bar #ps5-ip,
+  html[data-theme="yellow"] #ps5-status-bar #ps5-fw,
+  html[data-theme="yellow"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="yellow"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="yellow"] #ps5-status-bar .status-word,
+  html[data-theme="yellow"] #ps5-proc-badge,
+  html[data-theme="yellow"] #ps5-payload-count,
+  html[data-theme="yellow"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="yellow"] #ps5-greeting,
+  html[data-theme="yellow"] #ps5-greeting .status-word,
+  html[data-theme="yellow"] .markdown-body a {
+    color: #eab308 !important;
+  }
+  html[data-theme="yellow"] .markdown-body h1,
+  html[data-theme="yellow"] .markdown-body h2,
+  html[data-theme="yellow"] .markdown-body h3 {
+    color: #eab308 !important;
+  }
+  html[data-theme="yellow"] .markdown-body code,
+  html[data-theme="yellow"] .markdown-body pre {
+    border-color: #eab308 !important;
+  }
+
+
+  html[data-theme="blue"] #ps5-status-bar,
+  html[data-theme="blue"] #ps5-status-bar #ps5-ip,
+  html[data-theme="blue"] #ps5-status-bar #ps5-fw,
+  html[data-theme="blue"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="blue"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="blue"] #ps5-status-bar .status-word,
+  html[data-theme="blue"] #ps5-proc-badge,
+  html[data-theme="blue"] #ps5-payload-count,
+  html[data-theme="blue"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="blue"] #ps5-greeting,
+  html[data-theme="blue"] #ps5-greeting .status-word,
+  html[data-theme="blue"] .markdown-body a {
+    color: #3b82f6 !important;
+  }
+  html[data-theme="blue"] .markdown-body h1,
+  html[data-theme="blue"] .markdown-body h2,
+  html[data-theme="blue"] .markdown-body h3 {
+    color: #3b82f6 !important;
+  }
+  html[data-theme="blue"] .markdown-body code,
+  html[data-theme="blue"] .markdown-body pre {
+    border-color: #3b82f6 !important;
+  }
+
+
+  html[data-theme="mint"] #ps5-status-bar,
+  html[data-theme="mint"] #ps5-status-bar #ps5-ip,
+  html[data-theme="mint"] #ps5-status-bar #ps5-fw,
+  html[data-theme="mint"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="mint"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="mint"] #ps5-status-bar .status-word,
+  html[data-theme="mint"] #ps5-proc-badge,
+  html[data-theme="mint"] #ps5-payload-count,
+  html[data-theme="mint"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="mint"] #ps5-greeting,
+  html[data-theme="mint"] #ps5-greeting .status-word,
+  html[data-theme="mint"] .markdown-body a {
+    color: #14b8a6 !important;
+  }
+  html[data-theme="mint"] .markdown-body h1,
+  html[data-theme="mint"] .markdown-body h2,
+  html[data-theme="mint"] .markdown-body h3 {
+    color: #14b8a6 !important;
+  }
+  html[data-theme="mint"] .markdown-body code,
+  html[data-theme="mint"] .markdown-body pre {
+    border-color: #14b8a6 !important;
+  }
+
+
+  html[data-theme="crimson"] #ps5-status-bar,
+  html[data-theme="crimson"] #ps5-status-bar #ps5-ip,
+  html[data-theme="crimson"] #ps5-status-bar #ps5-fw,
+  html[data-theme="crimson"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="crimson"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="crimson"] #ps5-status-bar .status-word,
+  html[data-theme="crimson"] #ps5-proc-badge,
+  html[data-theme="crimson"] #ps5-payload-count,
+  html[data-theme="crimson"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="crimson"] #ps5-greeting,
+  html[data-theme="crimson"] #ps5-greeting .status-word,
+  html[data-theme="crimson"] .markdown-body a {
+    color: #e11d48 !important;
+  }
+  html[data-theme="crimson"] .markdown-body h1,
+  html[data-theme="crimson"] .markdown-body h2,
+  html[data-theme="crimson"] .markdown-body h3 {
+    color: #e11d48 !important;
+  }
+  html[data-theme="crimson"] .markdown-body code,
+  html[data-theme="crimson"] .markdown-body pre {
+    border-color: #e11d48 !important;
+  }
+
+
+  html[data-theme="gold"] #ps5-status-bar,
+  html[data-theme="gold"] #ps5-status-bar #ps5-ip,
+  html[data-theme="gold"] #ps5-status-bar #ps5-fw,
+  html[data-theme="gold"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="gold"] #ps5-status-bar #ps5-fw span.fw-num,
+  html[data-theme="gold"] #ps5-status-bar .status-word,
+  html[data-theme="gold"] #ps5-proc-badge,
+  html[data-theme="gold"] #ps5-payload-count,
+  html[data-theme="gold"] #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="gold"] #ps5-greeting,
+  html[data-theme="gold"] #ps5-greeting .status-word,
+  html[data-theme="gold"] .markdown-body a {
+    color: #d4af37 !important;
+  }
+  html[data-theme="gold"] .markdown-body h1,
+  html[data-theme="gold"] .markdown-body h2,
+  html[data-theme="gold"] .markdown-body h3 {
+    color: #d4af37 !important;
+  }
+  html[data-theme="gold"] .markdown-body code,
+  html[data-theme="gold"] .markdown-body pre {
+    border-color: #d4af37 !important;
+  }
+
+
+  html:not([data-theme]) #ps5-status-bar,
+  html:not([data-theme]) #ps5-status-bar #ps5-ip,
+  html:not([data-theme]) #ps5-status-bar #ps5-fw,
+  html:not([data-theme]) #ps5-status-bar #ps5-fw .fw-num,
+  html:not([data-theme]) #ps5-status-bar #ps5-fw span.fw-num,
+  html:not([data-theme]) #ps5-status-bar .status-word,
+  html:not([data-theme]) #ps5-proc-badge,
+  html:not([data-theme]) #ps5-payload-count,
+  html:not([data-theme]) #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html:not([data-theme]) #ps5-greeting,
+  html:not([data-theme]) #ps5-greeting .status-word {
+    color: #000000 !important;
+  }
+  html:not([data-theme]) .markdown-body,
+  html:not([data-theme]) .markdown-body * {
+    color: #000000 !important;
+  }
+  html:not([data-theme]) .markdown-body a { color: #0066cc !important; }
+
+/* Full background/card theme CSS for yellow/blue/mint/crimson/gold */
+
+  html[data-theme="yellow"] body,
+  html[data-theme="yellow"] #root,
+  html[data-theme="yellow"] .ps5-bg {
+    background-color: #000000 !important;
+    color: #fef9c3 !important;
+  }
+  html[data-theme="yellow"] .bg-white,
+  html[data-theme="yellow"] .bg-white\/70,
+  html[data-theme="yellow"] .bg-white\/90,
+  html[data-theme="yellow"] .bg-white\/95,
+  html[data-theme="yellow"] .glass-card,
+  html[data-theme="yellow"] .glass-panel {
+    background: rgba(24, 20, 6, 0.92) !important;
+    background-color: rgba(24, 20, 6, 0.92) !important;
+    border-color: #eab30866 !important;
+    box-shadow: 0 0 12px #eab30826 !important;
+  }
+  html[data-theme="yellow"] .text-black,
+  html[data-theme="yellow"] .text-zinc-900,
+  html[data-theme="yellow"] .text-zinc-800,
+  html[data-theme="yellow"] .text-zinc-700,
+  html[data-theme="yellow"] .text-zinc-600,
+  html[data-theme="yellow"] .pump-text,
+  html[data-theme="yellow"] h1,
+  html[data-theme="yellow"] h2,
+  html[data-theme="yellow"] h3,
+  html[data-theme="yellow"] p,
+  html[data-theme="yellow"] span {
+    color: #fef9c3 !important;
+  }
+  html[data-theme="yellow"] .text-blue-500,
+  html[data-theme="yellow"] .text-blue-800 { color: #eab308 !important; }
+  html[data-theme="yellow"] input,
+  html[data-theme="yellow"] select {
+    background-color: rgba(24, 20, 6, 0.92) !important;
+    color: #fef9c3 !important;
+    border-color: #eab30866 !important;
+  }
+  html[data-theme="yellow"] input::placeholder { color: #eab30899 !important; }
+  html[data-theme="yellow"] .border-black\/10,
+  html[data-theme="yellow"] .border-black\/20 { border-color: #eab30840 !important; }
+  html[data-theme="yellow"] .markdown-body,
+  html[data-theme="yellow"] .markdown-body * { color: #fef9c3 !important; }
+  html[data-theme="yellow"] .markdown-body a { color: #eab308 !important; }
+  html[data-theme="yellow"] .glass-card::after {
+    background: linear-gradient(90deg, transparent, #eab308f2, transparent);
+  }
+  html[data-theme="yellow"] .glass-card:hover,
+  html[data-theme="yellow"] .glass-card:focus-within {
+    border-color: #eab308 !important;
+    box-shadow: 0 0 20px #eab30880 !important;
+  }
+
+
+  html[data-theme="blue"] body,
+  html[data-theme="blue"] #root,
+  html[data-theme="blue"] .ps5-bg {
+    background-color: #000000 !important;
+    color: #dbeafe !important;
+  }
+  html[data-theme="blue"] .bg-white,
+  html[data-theme="blue"] .bg-white\/70,
+  html[data-theme="blue"] .bg-white\/90,
+  html[data-theme="blue"] .bg-white\/95,
+  html[data-theme="blue"] .glass-card,
+  html[data-theme="blue"] .glass-panel {
+    background: rgba(6, 14, 26, 0.92) !important;
+    background-color: rgba(6, 14, 26, 0.92) !important;
+    border-color: #3b82f666 !important;
+    box-shadow: 0 0 12px #3b82f626 !important;
+  }
+  html[data-theme="blue"] .text-black,
+  html[data-theme="blue"] .text-zinc-900,
+  html[data-theme="blue"] .text-zinc-800,
+  html[data-theme="blue"] .text-zinc-700,
+  html[data-theme="blue"] .text-zinc-600,
+  html[data-theme="blue"] .pump-text,
+  html[data-theme="blue"] h1,
+  html[data-theme="blue"] h2,
+  html[data-theme="blue"] h3,
+  html[data-theme="blue"] p,
+  html[data-theme="blue"] span {
+    color: #dbeafe !important;
+  }
+  html[data-theme="blue"] .text-blue-500,
+  html[data-theme="blue"] .text-blue-800 { color: #3b82f6 !important; }
+  html[data-theme="blue"] input,
+  html[data-theme="blue"] select {
+    background-color: rgba(6, 14, 26, 0.92) !important;
+    color: #dbeafe !important;
+    border-color: #3b82f666 !important;
+  }
+  html[data-theme="blue"] input::placeholder { color: #3b82f699 !important; }
+  html[data-theme="blue"] .border-black\/10,
+  html[data-theme="blue"] .border-black\/20 { border-color: #3b82f640 !important; }
+  html[data-theme="blue"] .markdown-body,
+  html[data-theme="blue"] .markdown-body * { color: #dbeafe !important; }
+  html[data-theme="blue"] .markdown-body a { color: #3b82f6 !important; }
+  html[data-theme="blue"] .glass-card::after {
+    background: linear-gradient(90deg, transparent, #3b82f6f2, transparent);
+  }
+  html[data-theme="blue"] .glass-card:hover,
+  html[data-theme="blue"] .glass-card:focus-within {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 20px #3b82f680 !important;
+  }
+
+
+  html[data-theme="mint"] body,
+  html[data-theme="mint"] #root,
+  html[data-theme="mint"] .ps5-bg {
+    background-color: #000000 !important;
+    color: #ccfbf1 !important;
+  }
+  html[data-theme="mint"] .bg-white,
+  html[data-theme="mint"] .bg-white\/70,
+  html[data-theme="mint"] .bg-white\/90,
+  html[data-theme="mint"] .bg-white\/95,
+  html[data-theme="mint"] .glass-card,
+  html[data-theme="mint"] .glass-panel {
+    background: rgba(6, 22, 20, 0.92) !important;
+    background-color: rgba(6, 22, 20, 0.92) !important;
+    border-color: #14b8a666 !important;
+    box-shadow: 0 0 12px #14b8a626 !important;
+  }
+  html[data-theme="mint"] .text-black,
+  html[data-theme="mint"] .text-zinc-900,
+  html[data-theme="mint"] .text-zinc-800,
+  html[data-theme="mint"] .text-zinc-700,
+  html[data-theme="mint"] .text-zinc-600,
+  html[data-theme="mint"] .pump-text,
+  html[data-theme="mint"] h1,
+  html[data-theme="mint"] h2,
+  html[data-theme="mint"] h3,
+  html[data-theme="mint"] p,
+  html[data-theme="mint"] span {
+    color: #ccfbf1 !important;
+  }
+  html[data-theme="mint"] .text-blue-500,
+  html[data-theme="mint"] .text-blue-800 { color: #14b8a6 !important; }
+  html[data-theme="mint"] input,
+  html[data-theme="mint"] select {
+    background-color: rgba(6, 22, 20, 0.92) !important;
+    color: #ccfbf1 !important;
+    border-color: #14b8a666 !important;
+  }
+  html[data-theme="mint"] input::placeholder { color: #14b8a699 !important; }
+  html[data-theme="mint"] .border-black\/10,
+  html[data-theme="mint"] .border-black\/20 { border-color: #14b8a640 !important; }
+  html[data-theme="mint"] .markdown-body,
+  html[data-theme="mint"] .markdown-body * { color: #ccfbf1 !important; }
+  html[data-theme="mint"] .markdown-body a { color: #14b8a6 !important; }
+  html[data-theme="mint"] .glass-card::after {
+    background: linear-gradient(90deg, transparent, #14b8a6f2, transparent);
+  }
+  html[data-theme="mint"] .glass-card:hover,
+  html[data-theme="mint"] .glass-card:focus-within {
+    border-color: #14b8a6 !important;
+    box-shadow: 0 0 20px #14b8a680 !important;
+  }
+
+
+  html[data-theme="crimson"] body,
+  html[data-theme="crimson"] #root,
+  html[data-theme="crimson"] .ps5-bg {
+    background-color: #000000 !important;
+    color: #ffe4e6 !important;
+  }
+  html[data-theme="crimson"] .bg-white,
+  html[data-theme="crimson"] .bg-white\/70,
+  html[data-theme="crimson"] .bg-white\/90,
+  html[data-theme="crimson"] .bg-white\/95,
+  html[data-theme="crimson"] .glass-card,
+  html[data-theme="crimson"] .glass-panel {
+    background: rgba(26, 6, 12, 0.92) !important;
+    background-color: rgba(26, 6, 12, 0.92) !important;
+    border-color: #e11d4866 !important;
+    box-shadow: 0 0 12px #e11d4826 !important;
+  }
+  html[data-theme="crimson"] .text-black,
+  html[data-theme="crimson"] .text-zinc-900,
+  html[data-theme="crimson"] .text-zinc-800,
+  html[data-theme="crimson"] .text-zinc-700,
+  html[data-theme="crimson"] .text-zinc-600,
+  html[data-theme="crimson"] .pump-text,
+  html[data-theme="crimson"] h1,
+  html[data-theme="crimson"] h2,
+  html[data-theme="crimson"] h3,
+  html[data-theme="crimson"] p,
+  html[data-theme="crimson"] span {
+    color: #ffe4e6 !important;
+  }
+  html[data-theme="crimson"] .text-blue-500,
+  html[data-theme="crimson"] .text-blue-800 { color: #e11d48 !important; }
+  html[data-theme="crimson"] input,
+  html[data-theme="crimson"] select {
+    background-color: rgba(26, 6, 12, 0.92) !important;
+    color: #ffe4e6 !important;
+    border-color: #e11d4866 !important;
+  }
+  html[data-theme="crimson"] input::placeholder { color: #e11d4899 !important; }
+  html[data-theme="crimson"] .border-black\/10,
+  html[data-theme="crimson"] .border-black\/20 { border-color: #e11d4840 !important; }
+  html[data-theme="crimson"] .markdown-body,
+  html[data-theme="crimson"] .markdown-body * { color: #ffe4e6 !important; }
+  html[data-theme="crimson"] .markdown-body a { color: #e11d48 !important; }
+  html[data-theme="crimson"] .glass-card::after {
+    background: linear-gradient(90deg, transparent, #e11d48f2, transparent);
+  }
+  html[data-theme="crimson"] .glass-card:hover,
+  html[data-theme="crimson"] .glass-card:focus-within {
+    border-color: #e11d48 !important;
+    box-shadow: 0 0 20px #e11d4880 !important;
+  }
+
+
+  html[data-theme="gold"] body,
+  html[data-theme="gold"] #root,
+  html[data-theme="gold"] .ps5-bg {
+    background-color: #000000 !important;
+    color: #fff7d6 !important;
+  }
+  html[data-theme="gold"] .bg-white,
+  html[data-theme="gold"] .bg-white\/70,
+  html[data-theme="gold"] .bg-white\/90,
+  html[data-theme="gold"] .bg-white\/95,
+  html[data-theme="gold"] .glass-card,
+  html[data-theme="gold"] .glass-panel {
+    background: rgba(22, 18, 4, 0.92) !important;
+    background-color: rgba(22, 18, 4, 0.92) !important;
+    border-color: #d4af3766 !important;
+    box-shadow: 0 0 12px #d4af3726 !important;
+  }
+  html[data-theme="gold"] .text-black,
+  html[data-theme="gold"] .text-zinc-900,
+  html[data-theme="gold"] .text-zinc-800,
+  html[data-theme="gold"] .text-zinc-700,
+  html[data-theme="gold"] .text-zinc-600,
+  html[data-theme="gold"] .pump-text,
+  html[data-theme="gold"] h1,
+  html[data-theme="gold"] h2,
+  html[data-theme="gold"] h3,
+  html[data-theme="gold"] p,
+  html[data-theme="gold"] span {
+    color: #fff7d6 !important;
+  }
+  html[data-theme="gold"] .text-blue-500,
+  html[data-theme="gold"] .text-blue-800 { color: #d4af37 !important; }
+  html[data-theme="gold"] input,
+  html[data-theme="gold"] select {
+    background-color: rgba(22, 18, 4, 0.92) !important;
+    color: #fff7d6 !important;
+    border-color: #d4af3766 !important;
+  }
+  html[data-theme="gold"] input::placeholder { color: #d4af3799 !important; }
+  html[data-theme="gold"] .border-black\/10,
+  html[data-theme="gold"] .border-black\/20 { border-color: #d4af3740 !important; }
+  html[data-theme="gold"] .markdown-body,
+  html[data-theme="gold"] .markdown-body * { color: #fff7d6 !important; }
+  html[data-theme="gold"] .markdown-body a { color: #d4af37 !important; }
+  html[data-theme="gold"] .glass-card::after {
+    background: linear-gradient(90deg, transparent, #d4af37f2, transparent);
+  }
+  html[data-theme="gold"] .glass-card:hover,
+  html[data-theme="gold"] .glass-card:focus-within {
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 20px #d4af3780 !important;
+  }
+
+/* Theme button follows each theme accent */
+  #theme-toggle-btn { background: #000000 !important; color: #ffffff !important; border: 1px solid #ffffff !important; }
+  html[data-theme="dark"] #theme-toggle-btn { background: #ffffff !important; color: #000000 !important; border-color: #ffffff !important; }
+  html[data-theme="cyber"] #theme-toggle-btn { background: #22d3ee !important; color: #000000 !important; border-color: #22d3ee !important; }
+  html[data-theme="green"] #theme-toggle-btn { background: #22c55e !important; color: #000000 !important; border-color: #22c55e !important; }
+  html[data-theme="red"] #theme-toggle-btn { background: #ef4444 !important; color: #000000 !important; border-color: #ef4444 !important; }
+  html[data-theme="purple"] #theme-toggle-btn { background: #a855f7 !important; color: #000000 !important; border-color: #a855f7 !important; }
+  html[data-theme="orange"] #theme-toggle-btn { background: #f97316 !important; color: #000000 !important; border-color: #f97316 !important; }
+  html[data-theme="pink"] #theme-toggle-btn { background: #ec4899 !important; color: #000000 !important; border-color: #ec4899 !important; }
+  html[data-theme="yellow"] #theme-toggle-btn { background: #eab308 !important; color: #000000 !important; border-color: #eab308 !important; }
+  html[data-theme="blue"] #theme-toggle-btn { background: #3b82f6 !important; color: #000000 !important; border-color: #3b82f6 !important; }
+  html[data-theme="mint"] #theme-toggle-btn { background: #14b8a6 !important; color: #000000 !important; border-color: #14b8a6 !important; }
+  html[data-theme="crimson"] #theme-toggle-btn { background: #e11d48 !important; color: #000000 !important; border-color: #e11d48 !important; }
+  html[data-theme="gold"] #theme-toggle-btn { background: #d4af37 !important; color: #000000 !important; border-color: #d4af37 !important; }
+
+/* White theme: status bar text + dashboard stack in white */
+  html:not([data-theme]) #ps5-status-bar,
+  html:not([data-theme]) #ps5-status-bar #ps5-ip,
+  html:not([data-theme]) #ps5-status-bar #ps5-fw,
+  html:not([data-theme]) #ps5-status-bar #ps5-fw .fw-num,
+  html:not([data-theme]) #ps5-status-bar #ps5-fw span.fw-num,
+  html:not([data-theme]) #ps5-status-bar .status-word,
+  html:not([data-theme]) #ps5-proc-badge,
+  html:not([data-theme]) #ps5-payload-count,
+  html:not([data-theme]) #ps5-temp,
+  html:not([data-theme]) #ps5-greeting,
+  html:not([data-theme]) #ps5-greeting .status-word,
+  html[data-theme="light"] #ps5-status-bar,
+  html[data-theme="light"] #ps5-status-bar #ps5-ip,
+  html[data-theme="light"] #ps5-status-bar #ps5-fw,
+  html[data-theme="light"] #ps5-status-bar #ps5-fw .fw-num,
+  html[data-theme="light"] #ps5-status-bar .status-word,
+  html[data-theme="light"] #ps5-proc-badge,
+  html[data-theme="light"] #ps5-payload-count,
+  html[data-theme="light"] #ps5-temp,
+  html[data-theme="light"] #ps5-greeting {
+    color: #000000 !important;
+  }
+
+html:not([data-theme]) #ps5-temp:not(.temp-warn):not(.temp-hot),
+  html[data-theme="light"] #ps5-temp:not(.temp-warn):not(.temp-hot) {
+    color: #ffffff !important;
+  }
+
+.theme-bar-fill {
+    background-color: #22d3ee !important;
+    transition: width 0.5s ease, background-color 0.3s ease;
+  }
+  .theme-bar-fill.hot { background-color: #ef4444 !important; animation: barPulse 1s infinite alternate; }
+  .theme-bar-fill.warn { background-color: #facc15 !important; animation: barPulse 1.2s infinite alternate; }
+  @keyframes barPulse { 0% { opacity: 0.75; } 100% { opacity: 1; } }
+
+  /* Theme accent for bar fill (non-warn) */
+  html:not([data-theme]) .theme-bar-fill { background-color: #000000 !important; }
+  html[data-theme="dark"] .theme-bar-fill { background-color: #ffffff !important; }
+  html[data-theme="cyber"] .theme-bar-fill { background-color: #22d3ee !important; }
+  html[data-theme="green"] .theme-bar-fill { background-color: #22c55e !important; }
+  html[data-theme="red"] .theme-bar-fill { background-color: #ef4444 !important; }
+  html[data-theme="purple"] .theme-bar-fill { background-color: #a855f7 !important; }
+  html[data-theme="orange"] .theme-bar-fill { background-color: #f97316 !important; }
+  html[data-theme="pink"] .theme-bar-fill { background-color: #ec4899 !important; }
+  html[data-theme="yellow"] .theme-bar-fill { background-color: #eab308 !important; }
+  html[data-theme="blue"] .theme-bar-fill { background-color: #3b82f6 !important; }
+  html[data-theme="mint"] .theme-bar-fill { background-color: #14b8a6 !important; }
+  html[data-theme="crimson"] .theme-bar-fill { background-color: #e11d48 !important; }
+  html[data-theme="gold"] .theme-bar-fill { background-color: #d4af37 !important; }
+/* WHITE (default) theme: dark text on light background */
+html:not([data-theme]) .text-zinc-100,
+html:not([data-theme]) .text-zinc-300,
+html:not([data-theme]) .text-zinc-400,
+html:not([data-theme]) .text-white { color: #1a1a1a !important; }
+html:not([data-theme]) body,
+html:not([data-theme]) #root { color: #1a1a1a !important; }
+
+/* Autoload overlay text stays white on WHITE theme */
+html:not([data-theme]) .autoload-overlay,
+html:not([data-theme]) .autoload-overlay .text-white,
+html:not([data-theme]) .autoload-overlay .text-zinc-100,
+html:not([data-theme]) .autoload-overlay .text-zinc-300,
+html:not([data-theme]) .autoload-overlay .text-zinc-400 {
+  color: #ffffff !important;
+}
+
+
+/* --- ported custom UI --- */
+#custom-cursor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 12px; height: 12px;
+    background: #22d3ee;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2147483647;
+    box-shadow: 0 0 10px #22d3ee, 0 0 20px #22d3ee;
+    transform: translate(-50%, -50%);
+}
+
+
+
+/* Glowing Cyan Underline for Titles */
+h1, h2 {
+    border-bottom: 2px solid #22d3ee !important;
+    padding-bottom: 5px;
+}
+
+/* Glowing shadow for Payload Cards */
+.glass-card:hover {
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.4) !important;
+    border-color: rgba(34, 211, 238, 0.8) !important;
+}
+
+
+
+/* Clean Float for Icons Only */
+.group.glass-card img, .group.glass-card svg {
+    
+}
+@keyframes floatUp {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+    100% { transform: translateY(0); }
+}
+
+body {
+}
+
+.glass-card {
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+}
+
+/* Radar Sweep Effect */
+.glass-card {
+    position: relative;
+    overflow: hidden;
+}
+.glass-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.4), transparent);
+    transform: skewX(-25deg);
+    pointer-events: none;
+}
+.glass-card:hover::after {
+    animation: sweep 1.5s infinite linear;
+}
+@keyframes sweep {
+    0% { left: -100%; }
+    100% { left: 200%; }
+}
+
+/* Unique sidebar/bottom-nav hover effect: sliding accent bar */
+aside button,
+nav button {
+  position: relative;
+  overflow: hidden;
+}
+aside button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: currentColor;
+  border-radius: 3px;
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+  opacity: 0.9;
+}
+aside button:hover::before {
+  transform: scaleY(1);
+}
+nav.fixed.bottom-0 button::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 4px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+nav.fixed.bottom-0 button:hover::after {
+  transform: scaleX(1);
+}
+
+/* active sidebar item: no blue fill, keep only the sliding line */
+aside .bg-ps-blue { background-color: transparent !important; box-shadow: none !important; }
+
+html:not([data-theme]) aside .bg-ps-blue::before { background: #000 !important; }
+html[data-theme="dark"] aside .bg-ps-blue::before { background: #fff !important; }
+html[data-theme="cyber"] aside .bg-ps-blue::before { background: #22d3ee !important; }
+html[data-theme="green"] aside .bg-ps-blue::before { background: #22c55e !important; }
+html[data-theme="red"] aside .bg-ps-blue::before { background: #ef4444 !important; }
+
+/* rings back on cards / settings rows */
+
+/* Main content UI polish (sidebar excluded) */
+main .glass-card,
+[class*="content"] .glass-card,
+.glass-card:not(aside *):not(nav *):not([class*="sidebar"] *) {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+main .glass-card:hover,
+[class*="content"] .glass-card:hover,
+.glass-card:not(aside *):not(nav *):not([class*="sidebar"] *):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+/* Slightly tighter padding on main cards so more fit on TV screens */
+main .glass-card {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+/* PS5 TV Visual Polish v2 (CSS-only, sidebar excluded) */
+main {
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(59, 130, 246, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.08), transparent 40%);
+}
+
+/* Crisp PS5-style focus ring when moving cursor/D-pad over cards and buttons */
+main .glass-card:focus-within,
+main button:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.85);
+  outline-offset: 2px;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* Subtle breathing glow on active/green status indicators */
+@keyframes ps5StatusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+  }
+}
+
+main .bg-emerald-400,
+main .bg-emerald-500,
+main .bg-green-400,
+main .bg-green-500 {
+  animation: ps5StatusPulse 2.4s infinite ease-in-out;
 }

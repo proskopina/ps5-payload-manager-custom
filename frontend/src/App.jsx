@@ -52,48 +52,80 @@ import { useHistoryNavigation, getRouteFromHash } from './hooks/useHistoryNaviga
 
 let toastSeq = 0
 
+
+
 // PS5_CLOCK_BANNER_START
 function DashboardClockBanner() {
-  const [now, setNow] = React.useState(() => new Date());
+  const [now, setNow] = React.useState(null);
+  const [storage, setStorage] = React.useState(null);
 
   React.useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(timer);
+    let alive = true;
+    const load = () => fetch('/get_time').then(r => r.ok ? r.json() : null)
+      .then(d => { if (alive && d) setNow(d); }).catch(() => {});
+    load();
+    const id = setInterval(load, 1000);
+    let aliveS = true;
+    const loadS = () => fetch('/get_storage').then(r => r.ok ? r.json() : null)
+      .then(d => { if (aliveS && d) setStorage(d); }).catch(() => {});
+    loadS();
+    const sid = setInterval(loadS, 10000);
+    return () => { alive = false; aliveS = false; clearInterval(id); clearInterval(sid); };
   }, []);
 
-  const hour = now.getHours();
-  const greeting =
-    hour >= 5 && hour < 12
-      ? "Good Morning"
-      : hour >= 12 && hour < 18
-      ? "Good Afternoon"
-      : "Good Evening";
+  if (!now) return null;
 
-  const timeString = now.toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: true,
-  });
-
-  const dateString = now.toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const h = now.h, mi = now.mi, sec = now.s;
+  const hh = String(h).padStart(2, "0");
+  const mm = String(mi).padStart(2, "0");
+  const pct = storage ? Math.min(100, Math.max(0, (storage.free_gb / storage.total_gb) * 100)) : 0;
+  // tick marks around the dial
+  const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
 
   return (
-    <div className="w-full flex flex-col items-center justify-center text-center py-3.5 my-2 rounded-xl bg-white/[0.03] border border-white/10 shadow-sm">
-      <div className="text-lg md:text-xl font-semibold tracking-wide text-slate-100">
-        {greeting}
+    <div className="w-full flex flex-col items-center justify-center py-3 my-2">
+      <div className="relative w-[170px] h-[170px] rounded-full bg-black border-2 border-white/15 shadow-[0_0_30px_rgba(59,130,246,0.25)]">
+        <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full">
+          {ticks.map((deg, i) => {
+            const rad = (deg - 90) * Math.PI / 180;
+            const x1 = 100 + Math.cos(rad) * 82, y1 = 100 + Math.sin(rad) * 82;
+            const x2 = 100 + Math.cos(rad) * 92, y2 = 100 + Math.sin(rad) * 92;
+            const major = deg % 90 === 0;
+            return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
+                         stroke={major ? "#ef4444" : "#3b82f6"}
+                         strokeWidth={major ? 3 : 2} strokeLinecap="round" />;
+          })}
+          <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(59,130,246,0.15)" strokeWidth="1" />
+          {Array.from({ length: 60 }, (_, i) => {
+            const rad = ((i * 6) - 90) * Math.PI / 180;
+            const on = i <= sec ? true : false;
+            const major = i % 5 === 0;
+            const r1 = major ? 60 : 64;
+            const x1 = 100 + Math.cos(rad) * r1, y1 = 100 + Math.sin(rad) * r1;
+            const x2 = 100 + Math.cos(rad) * 68, y2 = 100 + Math.sin(rad) * 68;
+            return <line key={"s"+i} x1={x1} y1={y1} x2={x2} y2={y2}
+                         stroke={on ? "#ef4444" : "rgba(239,68,68,0.18)"}
+                         strokeWidth={major ? 2.5 : 1.5} strokeLinecap="round" />;
+          })}
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <div className="flex items-baseline font-mono font-bold tracking-tighter"
+               style={{ color: "#3b82f6", textShadow: "0 0 12px rgba(59,130,246,0.9), 0 0 28px rgba(59,130,246,0.5)", fontSize: "34px", lineHeight: 1 }}>
+            {hh}:{mm}
+          </div>
+
+        </div>
       </div>
-      <div className="mt-1 font-mono text-2xl md:text-3xl font-bold tracking-widest text-blue-400">
-        {timeString}
-      </div>
-      <div className="mt-1 text-xs md:text-sm font-medium tracking-wider uppercase text-slate-400">
-        {dateString}
-      </div>
+      {storage && (
+        <div className="mt-3 w-[260px] max-w-full">
+          <div className="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
+            <div className="h-full rounded-full bg-blue-400/90 transition-all duration-700" style={{ width: `${pct}%` }} />
+          </div>
+          <div className="mt-1 text-xs font-mono font-bold tracking-wider text-slate-300 text-center">
+            {storage.free_gb} GB FREE
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -1098,7 +1130,7 @@ const payloadRetryRef = useRef(null)
                     </button>
                   </div>
                 </div>
-                </div>
+                  </div>
                 <DashboardClockBanner />
                 {loadingPayloads ? (
                   <div className={gridCols}>

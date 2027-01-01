@@ -1,3 +1,4 @@
+#include <time.h>
 /*
  * HTTP Server — Route dispatch for all API and asset endpoints.
  *
@@ -12,6 +13,7 @@
 #include <ctype.h>
 #include <errno.h>
 #include <sys/stat.h>
+#include <sys/mount.h>
 #include <unistd.h>
 #include <microhttpd.h>
 #include <ps5/kernel.h>
@@ -504,6 +506,25 @@ enum MHD_Result http_on_request(void *cls, struct MHD_Connection *conn,
         add_response_header(resp, "Access-Control-Allow-Headers", "Content-Type, X-PLDMGR-Request");
         return send_response(conn, MHD_HTTP_OK, resp);
     }
+    if (!strcmp(method, "GET") && !strcmp(url, "/api/v1/time")) {
+        time_t now = time(NULL);
+        struct tm lt;
+        memset(&lt, 0, sizeof(lt));
+        if (localtime_r(&now, &lt) != NULL) {
+            char buf[256];
+            // Include 'unix' timestamp for frontend to handle timezone conversion accurately
+            int len = snprintf(buf, sizeof(buf),
+                "{\"unix\":%ld,\"year\":%d,\"month\":%d,\"day\":%d,\"wday\":%d,\"hour\":%d,\"min\":%d,\"sec\":%d}",
+                (long)now,
+                lt.tm_year + 1900, lt.tm_mon + 1, lt.tm_mday, lt.tm_wday,
+                lt.tm_hour, lt.tm_min, lt.tm_sec);
+            struct MHD_Response *resp = create_buffer_response((size_t)len, buf, MHD_RESPMEM_MUST_COPY);
+            add_response_header(resp, "Content-Type", "application/json");
+            return send_response(conn, MHD_HTTP_OK, resp);
+        }
+        return send_request_error(conn, MHD_HTTP_INTERNAL_SERVER_ERROR, "Time unavailable");
+    }
+
     /* The payload API answers in its own JSON envelope (PAYLOAD_API.md). */
     if (api == API_UNKNOWN)
         return send_api_error(conn, "not_found", "Unknown endpoint; check /api/v1/info", NULL);
@@ -1065,6 +1086,31 @@ enum MHD_Result http_on_request(void *cls, struct MHD_Connection *conn,
         sceKernelGetSocSensorTemperature(2, &nvme_temp);
         char tbuf[96];
         snprintf(tbuf, sizeof(tbuf), "{\"cpu\":%d,\"board\":%d,\"nvme\":%d}", cpu_temp, board_temp, nvme_temp);
+        resp = create_buffer_response(strlen(tbuf), (void *)tbuf, MHD_RESPMEM_MUST_COPY);
+        add_response_header(resp, "Content-Type", "application/json");
+    } else if (strcmp(url, "/get_storage") == 0) {
+        struct statfs sfs;
+        unsigned long long total = 0, freeb = 0;
+        if (statfs("/user", &sfs) == 0) {
+            total = (unsigned long long)sfs.f_blocks * sfs.f_bsize;
+            freeb = (unsigned long long)sfs.f_bavail * sfs.f_bsize;
+        }
+        char sbuf[128];
+        snprintf(sbuf, sizeof(sbuf),
+                 "{\"total_gb\":%.1f,\"free_gb\":%.1f}",
+                 total / 1073741824.0, freeb / 1073741824.0);
+        resp = create_buffer_response(strlen(sbuf), (void *)sbuf, MHD_RESPMEM_MUST_COPY);
+        add_response_header(resp, "Content-Type", "application/json");
+    } else if (strcmp(url, "/get_time") == 0) {
+        time_t now = time(NULL);
+        struct tm tm_local;
+        localtime_r(&now, &tm_local);
+        char tbuf[128];
+        snprintf(tbuf, sizeof(tbuf),
+                 "{\"epoch\":%lld,\"y\":%d,\"mo\":%d,\"d\":%d,\"h\":%d,\"mi\":%d,\"s\":%d,\"wday\":%d}",
+                 (long long)now, tm_local.tm_year + 1900, tm_local.tm_mon + 1,
+                 tm_local.tm_mday, tm_local.tm_hour, tm_local.tm_min,
+                 tm_local.tm_sec, tm_local.tm_wday);
         resp = create_buffer_response(strlen(tbuf), (void *)tbuf, MHD_RESPMEM_MUST_COPY);
         add_response_header(resp, "Content-Type", "application/json");
     } else if (strcmp(url, ROUTE_GETIP) == 0) {

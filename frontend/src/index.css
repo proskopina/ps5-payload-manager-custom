@@ -2120,3 +2120,27 @@ main .bg-green-400,
 main .bg-green-500 {
   animation: ps5StatusPulse 2.4s infinite ease-in-out;
 }
+
+/* HIDE CLOCK WIDGET - PS5 timezone fix */
+div[class*="greeting"],
+div[class*="time-display"],
+div[class*="clock"],
+.greeting-section,
+.time-widget {
+  display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Hide PS5 clock widget - browser ignores system timezone */
+div[class*="greeting"],
+div[class*="time-display"],
+div[class*="clock"],
+.greeting-section,
+.time-widget,
+.dashboard-banner {
+  display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+

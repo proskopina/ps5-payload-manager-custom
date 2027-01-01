@@ -19,3 +19,8 @@
   overflow: hidden;
   word-break: break-all;
 }
+
+/* Hide PS5 clock widget - timezone issues */
+.clock-widget-container {
+  display: none !important;
+}
